@@ -1,0 +1,8 @@
+font.size: 12
+figure.autolayout: True
+savefig.bbox: tight
+axes.spines.top:    False
+axes.spines.right:  False
+legend.edgecolor:     k
+legend.fancybox:      False
+legend.framealpha:    0.8
