@@ -46,10 +46,14 @@ def get_parameters(which):
     lambda_air = 0.0243
     lambda_water = 0.58
     lambda_steel = 48.9
+    lambda_ice = 2.03
+    lambda_snow = 0.3
     
     alpha_air = 1.293*1005
     alpha_water = 999.7*4192.1
     alpha_steel = 7836*443
+    alpha_ice = 917*2.1e3
+    alpha_snow = 2.1e3*330
     if which == 'air_water':
         return {'alpha_1': alpha_air, 'alpha_2': alpha_water, 'lambda_1': lambda_air, 'lambda_2': lambda_water}
     elif which == 'air_steel':
@@ -58,6 +62,10 @@ def get_parameters(which):
         return {'alpha_1': alpha_water, 'alpha_2': alpha_steel, 'lambda_1': lambda_water, 'lambda_2': lambda_steel}
     elif which == 'test':
         return {'alpha_1': 1., 'alpha_2': 1., 'lambda_1': 0.1, 'lambda_2': 0.1}
+    elif which == 'air_ice':
+        return {'alpha_1': alpha_air, 'alpha_2': alpha_ice, 'lambda_1': lambda_air, 'lambda_2': lambda_ice} 
+    elif which == 'air_snow':
+        return {'alpha_1': alpha_air, 'alpha_2': alpha_snow, 'lambda_1': lambda_air, 'lambda_2': lambda_snow} 
     
 def get_init_cond(dim, extra_len = False, num = 1):
     if extra_len:
