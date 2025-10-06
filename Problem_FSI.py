@@ -8,6 +8,9 @@ Created on Fri May  3 09:10:47 2019
 import numpy as np
 from scipy.interpolate import interp1d
 
+def average_func(t, data):
+    return lambda _: np.average(data[1:], axis=0, weights=t[1:]-t[:-1])
+
 class Problem_FSI:
     a, ahat = 1 - (1/2)*np.sqrt(2), 2 - (5/4)*np.sqrt(2)
     ## len_1, len_2 are lengthes of left/right parts of the subdomain, only integer values allowed for now
@@ -61,8 +64,10 @@ class Problem_FSI:
         return self.Mg1.dot((unew - uold)*dtinv) + self.Ag1.dot(unew) + self.Mgg1.dot((ug_new - ug_old)*dtinv) + self.Agg1.dot(ug_new)
             
     ## linear interpolation as used
-    def interpolation(self, t, data):
-        return interp1d(t, data, kind = 'linear', axis = 0, fill_value = 'extrapolate')
+    def interpolation(self, t, data, kind="linear"):
+        if kind == "average":
+            return average_func(t, data)
+        return interp1d(t, data, kind=kind, axis = 0, fill_value = 'extrapolate')
     
     def norm_interface(self, vec):
         return np.linalg.norm(vec, 2)*self.dx**((self.dim - 1)/2)
